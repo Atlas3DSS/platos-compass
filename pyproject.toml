@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77.0.3,<82"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "platos-compass"
+version = "0.1.0"
+description = "A two-probe local direction diagnostic with explicit uncertainty."
+requires-python = ">=3.10"
+readme = "README.md"
+license = "LicenseRef-Apache-2.0-WITH-MITNC-1.0"
+license-files = ["LICENSE", "NOTICE.md"]
+dependencies = []
+
+[tool.setuptools]
+packages = ["platos_compass"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Plato's Compass | Two probes and a center</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1160px;padding:1.25rem 2rem 3rem;background:#f7f6ef;color:#142f35;font:16px/1.52 system-ui,sans-serif}
+header,.line,nav,.options{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{padding:.5rem 0 1.5rem}header p{max-width:48ch}
+nav{border-bottom:1px solid #ccd5cb;padding-bottom:.85rem}
+h1,h2,p{margin:0}h1,h2{font:normal 3.6rem/1.08 Georgia,serif;letter-spacing:-.035em}h2{font-size:1.9rem;margin:.3em 0}
+small,.small{font-size:.87rem;color:#486064}a{color:#00685e;text-underline-offset:3px}
+.eyebrow{color:#086450;font:600 .76rem/1.3 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:1.18fr 1fr;border:1px solid #bdcbc3;border-radius:18px;overflow:hidden;background:#fffefa}
+.visual{background:#102c35;color:#eff7ed;padding:1rem 1.35rem 1.55rem}
+.visual .eyebrow{color:#aaded1}svg{display:block;width:100%;height:auto;max-height:435px}
+.verdict{border-top:1px solid #496469;padding-top:1rem}
+#heading{font:2.25rem/1.2 Georgia,serif;color:#beefad;margin:.25rem 0}
+#heading.hold{color:#ffcf85}
+.panel{padding:1.4rem 1.65rem}
+label{font-weight:600;font-size:.92rem}
+select,input,button{font:inherit;max-width:100%;accent-color:#0a6e60}
+select,button{background:white;border:1px solid #9db6af;color:#124740;border-radius:7px;padding:.38rem .65rem}
+select{display:block;width:100%;margin:.3rem 0 .8rem}button{cursor:pointer}
+input[type=range]{display:block;width:100%;margin:.35rem 0 1rem}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ef995e;outline-offset:3px}
+output{font-variant-numeric:tabular-nums;font-weight:650;color:#0b695c}
+.options{gap:.3rem;margin:.85rem 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem .5rem;padding:.8rem 0;border-block:1px solid #ced9ce;margin:.9rem 0}
+dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+section{margin:1.4rem 0}section p{max-width:80ch;margin:.6rem 0}
+details{border-block:1px solid #ccd5cb;margin:1.4rem 0;padding:.85rem 0}
+summary{cursor:pointer;font-weight:600}
+code{font: .92rem/1.5 monospace;overflow-wrap:anywhere}
+@media(max-width:820px){body{padding:.85rem}.layout{grid-template-columns:1fr}h1{font-size:2.7rem}header{gap:.6rem}.panel{padding:1.15rem}.visual{padding:1rem}svg{max-height:370px}#heading{font-size:1.9rem}}
+</style>
+<nav><div class="eyebrow">Atlas Research / Interactive geometry</div><a href="README.md">Method and sources</a></nav>
+<header><h1>Plato's Compass</h1><p>How much direction can you recover from two measurements? Move the arms, change the uncertainty, or hide the center.</p></header>
+<main>
+<div class="layout">
+<div class="visual">
+<div class="line"><span class="eyebrow">Local chart</span><span>Forward ↑ &nbsp; Right →</span></div>
+<svg viewBox="0 0 520 418" role="img" aria-labelledby="title desc">
+<title id="title">Symmetric two-probe compass</title>
+<desc id="desc">Two arms from a shared anchor and a conditional estimate of uphill direction.</desc>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#37575d"/></pattern>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b9ed9f"/></marker></defs>
+<rect width="520" height="418" fill="url(#grid)"/>
+<g fill="none" stroke="#47646b"><path d="M35 220H485M260 22V398"/>
+<circle cx="260" cy="220" r="80"/><circle cx="260" cy="220" r="158"/></g>
+<g fill="none" stroke="#69d3c0" stroke-width="2.6">
+<path id="arms"/><path id="chord" stroke="#ebbc75" stroke-dasharray="5 5"/>
+<path id="angle" stroke-width="1.8"/></g>
+<g id="left"><circle r="7" fill="#72e0c8"/><text id="leftTxt" text-anchor="end" x="-11" y="-12" fill="#fff" font-size="18"/></g>
+<g id="right"><circle r="7" fill="#72e0c8"/><text id="rightTxt" x="11" y="-12" fill="#fff" font-size="18"/></g>
+<path id="needle" stroke="#b9ed9f" stroke-width="4" marker-end="url(#tip)"/>
+<circle cx="260" cy="220" r="7" stroke="#fff" fill="#102c35" stroke-width="2"/>
+<text id="centerTxt" x="252" y="252" text-anchor="end" fill="#fff" font-size="17"/>
+<text id="arcTxt" x="260" y="390" fill="#f6cc8b" font-size="18" text-anchor="middle"/>
+</svg>
+<div class="verdict" aria-live="polite"><span class="eyebrow">Local uphill estimate</span><div id="heading"></div><p id="why"></p></div>
+</div>
+<div class="panel">
+<label for="scene">Synthetic field</label>
+<select id="scene">
+<option value="affine">Plane with known slopes</option>
+<option value="curved">Same three values, opposite slope</option>
+<option value="flat">Flat field</option>
+</select>
+<div class="line"><label for="angleDeg">Full opening</label><output id="angleVal"></output></div>
+<input type="range" id="angleDeg" min="0" max="180" value="90">
+<div class="line"><label for="radius">Arm radius</label><output id="radiusVal"></output></div>
+<input type="range" id="radius" min="0.1" max="2.4" step=".1" value="1.4">
+<div class="line"><label for="error">Error bound per reading</label><output id="errorVal"></output></div>
+<input type="range" id="error" min="0" max="4" step=".05" value="0">
+<div class="options"><label><input type="checkbox" id="anchor" checked> Center measured</label>
+<label><input type="checkbox" id="bound" checked> Bound available</label></div>
+<dl>
+<dt>Right minus left</dt><dd id="delta"></dd>
+<dt>Sideways secant</dt><dd id="side"></dd>
+<dt>Forward secant</dt><dd id="front"></dd>
+<dt>Curvature bound</dt><dd id="curv"></dd>
+<dt>Rise at scale 0.1</dt><dd id="rise"></dd>
+</dl>
+<p class="small" id="field"></p>
+<div class="options"><button id="reset">Reset example</button><small>Angles in degrees</small></div>
+</div></div>
+<section><div class="eyebrow">Opening and noise</div><h2>When is a right angle useful?</h2>
+<p>Fix the radius and minimize the weighted variance of both estimated slopes. Change the assumptions to see the predicted opening. Applying the angle changes geometry only. The plotted readings remain deterministic.</p>
+<div class="line"><label for="noise">Noise model</label><output id="suggest"></output></div>
+<select id="noise"><option value="0,0,1">Independent arms, exact center</option><option value=".8,0,1">Arm correlation 0.8, exact center</option><option value="0,1,1">Independent arms, equally noisy center</option><option value="0,0,4">Sideways errors cost four times as much</option></select>
+<button id="apply">Try nearest whole degree</button>
+</section>
+<details><summary>What can these points fail to tell us?</summary>
+<p>In the curved example, the two functions u and 2u² − u agree at forward positions 0 and 1. Their derivatives at the center are +1 and −1. The two arms and center can therefore agree perfectly while a local slope remains ambiguous.</p>
+<p>The example uses a radius of √2 at 90° when selected. Adjusting the radius or angle moves the sampled points. A valid bound must cover each whole arm. The response here is continuous, while the Python package takes intervals in integer ticks. Neither can certify an unsampled dimension or a finite step.</p></details>
+<footer class="small">This page works offline. All examples are synthetic. The arrow has fixed display length and shows direction only.</footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(id,v)=>el(id).textContent=v, num=v=>Math.abs(v)<.0005?'0.000':v.toFixed(3)
+let exact=false
+function update(){
+ const a=+el('angleDeg').value,r=exact?Math.SQRT2:+el('radius').value
+ const e=+el('error').value,kind=el('scene').value
+ const h=a===180?0:r*Math.cos(a*Math.PI/360),s=r*Math.sin(a*Math.PI/360)
+ const f=(x,y)=>kind==='curved'?2*x*x-x:kind==='flat'?10:10+3*x+2*y
+ const M=kind==='curved'?4:0,l=f(h,-s),v=f(h,s),c=f(0,0)
+ const anchored=el('anchor').checked,hasBound=el('bound').checked
+ txt('angleVal',a+'°');txt('radiusVal',exact?'√2':r.toFixed(1));txt('errorVal','±'+e.toFixed(2))
+ txt('delta',num(v-l)+' ± '+num(2*e))
+ txt('curv',hasBound?String(M):'Unknown')
+ txt('field',kind==='curved'?'f(u,v) = 2u² − u. The true center slope is −1 along the forward axis.':kind==='flat'?'f(u,v) = 10. All local directions tie.':'f(u,v) = 10 + 3u + 2v. The two true slopes are 3 and 2.')
+ const L=260-65*s,R=260+65*s,Y=220-65*h
+ el('arms').setAttribute('d','M'+L+' '+Y+'L260 220L'+R+' '+Y)
+ el('chord').setAttribute('d','M'+L+' '+Y+'H'+R)
+ const k=a*Math.PI/360,x=42*Math.sin(k),y=42*Math.cos(k)
+ el('angle').setAttribute('d',a?'M'+(260-x)+' '+(220-y)+'A42 42 0 0 1 '+(260+x)+' '+(220-y):'M260 178')
+ for(const [id,X,val] of [['left',L,l],['right',R,v]]){
+ el(id).setAttribute('transform','translate('+X+' '+Y+')')
+ txt(id+'Txt',(id==='left'?'L ':'R ')+val.toFixed(2))}
+ txt('arcTxt','Separation '+num(2*s));txt('centerTxt',anchored?'C '+c.toFixed(2):'C unknown')
+ const x0=h?(l+v-2*c)/(2*h):0,y0=s?(v-l)/(2*s):0
+ txt('side',s?num(y0):'Unavailable');txt('front',s&&h&&anchored?num(x0):'Unavailable')
+ let reason=''
+ if(!s)reason='The two arms coincide. There is no sideways baseline.'
+ else if(!h)reason='Opposite arms measure one axis. The forward component is missing.'
+ else if(!anchored)reason='The sideways contrast survives. A forward estimate requires the center.'
+ else if(!hasBound)reason='The measured secants remain available. The local gradient needs an independent bound.'
+ else{
+ const dx=(2*e+M*r*r/2)/h,dy=(e+M*r*r/2)/s
+ if(x0*x0+y0*y0-Math.abs(x0)*dx-Math.abs(y0)*dy<=1e-12)
+ reason='Uncertainty allows a zero or opposing projection. Keep the observations and withhold the arrow.'
+ }
+ const mag=Math.hypot(x0,y0)
+ el('heading').classList.toggle('hold',!!reason)
+ txt('heading',reason?'Heading withheld':(Math.atan2(y0,x0)*180/Math.PI).toFixed(2)+'°')
+ txt('rise',reason?'Unavailable':(Math.atan(.1*mag)*180/Math.PI).toFixed(2)+'°')
+ txt('why',reason||'Estimated strength '+num(mag)+' per chart unit. Every slope inside the displayed model’s uncertainty box has a positive projection along this direction.')
+ el('needle').setAttribute('d',reason?'':'M260 220L'+(260+121*y0/mag)+' '+(220-121*x0/mag))
+}
+function recommend(){
+ const [rho,v,w]=el('noise').value.split(',').map(Number)
+ const a=360/Math.PI*Math.atan((w*(1-rho)/(1+rho+2*v))**.25)
+ txt('suggest',a.toFixed(2)+'°')
+ return a
+}
+for(const id of ['angleDeg','radius','error','anchor','bound']){
+ el(id).oninput=()=>{if(id==='radius')exact=false;update()}
+}
+el('scene').oninput=()=>{exact=el('scene').value==='curved';if(exact){el('radius').value='1.4';el('angleDeg').value=90}update()}
+el('noise').oninput=recommend
+el('apply').onclick=()=>{el('angleDeg').value=Math.round(recommend());update();el('scene').scrollIntoView({block:'center'})}
+el('reset').onclick=()=>{exact=false;el('scene').value='affine';el('angleDeg').value=90;el('radius').value=1.4;el('error').value=0;el('anchor').checked=true;el('bound').checked=true;el('noise').selectedIndex=0;recommend();update()}
+recommend();update()
+</script></html>
