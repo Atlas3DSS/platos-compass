@@ -52,6 +52,62 @@ The response difference is four ticks. The uphill direction is about
 with the specified vertical scale. The separate angle calculation returns
 60 degrees under a different noise model.
 
+## How to zero the Compass
+
+1. Choose the unchanged case as the origin. Record the physical axes,
+   units, scope, radius and opening before measuring. Record a center
+   reading at that same state. Its measured score can be nonzero.
+2. On a known flat control, check that equal left and right readings
+   yield `within_margin`. Set the margin from separate calibration
+   readings in response ticks. Reverse the left and right readings on
+   a known slope and verify that the contrast reverses.
+3. Repeat the example above with all three intervals shifted by -10.
+   The right-minus-left difference stays four and the two slopes stay
+   the same. Subtract a common known offset only. Keep an uncertain
+   center as an interval. Missing evidence stays `None`.
+
+A 180 degree opening compares opposite probes. Forward slope remains
+unobserved in this configuration. A zero transverse contrast can coexist
+with a large forward change.
+
+## Finding a Cantorian pair
+
+A **Cantorian pair** here means two cases a and b where a declared
+representation gives F(a) = F(b) but an independently checked outcome
+gives Y(a) != Y(b). This is our working term for a collision relative
+to a question. Keep the raw records. A difference in a newly measured
+coordinate alone does not establish a difference in the outcome.
+
+Consider two possible fields `10 + 3u + 2v + s*w`, with s equal to +1
+or -1. At w = 0 the left, right and center readings are (11, 15, 10)
+in both worlds. Use that triple for F. Withhold the reading at (0,0,1)
+as Y. It is 11 in one world and 9 in the other.
+
+Changing the radius or repeating the measurement within this plane
+cannot reveal the missing sign. If a reading at (0,0,-1) is available,
+subtract it from 10 to recover s under the declared affine model. Predict
+Y before revealing it. Preserve an unresolved pair if that test fails.
+
+### Reproduce the pair with all three tools
+
+Clone the four linked repositories into the same parent directory. In a
+POSIX shell, start in that parent. No package installation is needed.
+
+```sh
+PYTHONPATH=platos-compass:platos-sphere:platos-epistemic-sphere \
+  python3 -B platos-toolkit/tools/platos_pair_walkthrough.py
+```
+
+The [walkthrough](https://github.com/Atlas3DSS/platos-toolkit/blob/main/tools/platos_pair_walkthrough.py)
+prints one unresolved pair before the extra observation and zero after.
+Check both worlds and the missing estimate when stopping wins. The test
+is synthetic. Try a nonlinear field before relying on the affine inference.
+
+[Compass](https://github.com/Atlas3DSS/platos-compass) |
+[Angular Sphere](https://github.com/Atlas3DSS/platos-sphere) |
+[Epistemic Sphere](https://github.com/Atlas3DSS/platos-epistemic-sphere) |
+[Toolkit](https://github.com/Atlas3DSS/platos-toolkit)
+
 ## The geometry
 
 Work in an explicitly scaled, orthonormal two-axis chart. Let the full angle
